@@ -1,0 +1,16 @@
+class Solution {
+    public String replaceDigits(String s) {
+        StringBuilder sb = new StringBuilder();
+        for(int i = 1;i<s.length();i+=2){
+            sb.append(s.charAt(i-1));
+            int ch = (int)s.charAt(i-1);
+            int num = s.charAt(i) - '0';
+            int newc = ch+num;
+            sb.append((char)newc);
+        }
+        if(s.length()%2 != 0){
+            sb.append(s.charAt(s.length()-1));
+        }
+        return sb.toString();
+    }
+}

@@ -1,0 +1,29 @@
+class Solution {
+    public long subArrayRanges(int[] nums) {
+        int n = nums.length;
+        long ans = 0;
+        Stack<Integer> stk = new Stack<>();
+
+        for(int right = 0;right<=n;right++){
+            while(!stk.isEmpty() && (right == n || nums[stk.peek()]>=nums[right])){
+                int mid = stk.peek();
+                stk.pop();
+                int left = stk.isEmpty() ? -1 :stk.peek();
+                ans -= (long)nums[mid] * (right - mid) * (mid - left);
+            }
+            stk.add(right);
+        }
+        stk.clear();
+        for(int right = 0;right<=n;right++){
+            while(!stk.isEmpty() && (right == n || nums[stk.peek()]<=nums[right])){
+                int mid = stk.peek();
+                stk.pop();
+                int left = stk.isEmpty() ? -1 :stk.peek();
+                ans += (long)nums[mid] * (right - mid) * (mid - left);
+            }
+            stk.add(right);
+
+        }
+        return ans;
+    }
+}
